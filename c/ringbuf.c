@@ -1,8 +1,9 @@
+// File: c/ringbuf.c
 #include "ringbuf.h"
 
 /* Returns 0 on success, -1 when the buffer is full. */
 int rb_push(ringbuf *rb, uint32_t value) {
-    if (rb->count > CAPACITY) {
+    if (rb->count >= CAPACITY) {
         return -1;
     }
     rb->data[rb->head] = value;
